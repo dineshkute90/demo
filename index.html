@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remuneration Claim Form Generator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .form-container {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background: #2c3e50;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #1a252f;
+        }
+        .preview-section {
+            margin-top: 40px;
+            border-top: 2px solid #eee;
+            padding-top: 20px;
+        }
+        .disclaimer {
+            font-size: 12px;
+            color: #666;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Remuneration Claim Form Data Entry</h2>
+        <div class="form-group">
+            <label for="examinerName">Name of the Examiner:</label>
+            <input type="text" id="examinerName" value="Mr.RAJENDRA TUKARAM JAGTAP">
+        </div>
+        <div class="form-group">
+            <label for="collegeName">Name of the College/Organization:</label>
+            <input type="text" id="collegeName" value="Pimpri Chinchwad College of Engineering, Pune-44">
+        </div>
+        <div class="form-group">
+            <label for="mobileNo">Mobile Number:</label>
+            <input type="text" id="mobileNo" value="9850844785">
+        </div>
+        <div class="form-group">
+            <label for="pan">PAN Number:</label>
+            <input type="text" id="pan" value="AEAPJ8214K">
+        </div>
+        <div class="form-group">
+            <label for="email">Email ID:</label>
+            <input type="email" id="email" value="rajendra.jagtap@pccoepune.org">
+        </div>
+        <button onclick="generatePDF()">Generate PDF</button>
+    </div>
+
+    <div class="disclaimer">
+        <p><strong>Note:</strong> This form generates a PDF that matches the provided template. Some formatting may vary slightly depending on your PDF viewer.</p>
+    </div>
+
+    <script>
+        function generatePDF() {
+            // Get form values
+            const examinerName = document.getElementById('examinerName').value;
+            const collegeName = document.getElementById('collegeName').value;
+            const mobileNo = document.getElementById('mobileNo').value;
+            const pan = document.getElementById('pan').value;
+            const email = document.getElementById('email').value;
+
+            // Initialize jsPDF
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'a4'
+            });
+
+            // Set margins and starting position
+            const marginLeft = 15;
+            let currentY = 20;
+
+            // Add content - Page 1
+            // Header
+            doc.setFontSize(14);
+            doc.setFont("helvetica", "bold");
+            doc.text("Pimpri Chinchwad Education Trust's", marginLeft, currentY);
+            
+            currentY += 8;
+            doc.setFontSize(16);
+            doc.text("Pimpri Chinchwad College of Engineering", marginLeft, currentY);
+            
+            currentY += 7;
+            doc.setFontSize(10);
+            doc.setFont("helvetica", "normal");
+            doc.text("Sector No. 26, Pradhikaran, Nigdi, Pune - 411 044", marginLeft, currentY);
+            
+            currentY += 5;
+            doc.text("(An Autonomous Institute Permanently affiliated to Savitribai Phule Pune University)", marginLeft, currentY);
+            
+            currentY += 10;
+            doc.setFontSize(14);
+            doc.setFont("helvetica", "bold");
+            doc.text("Remuneration Claim Form – Term Work (TW)", marginLeft, currentY);
+            
+            currentY += 7;
+            doc.setFontSize(10);
+            doc.setFont("helvetica", "normal");
+            doc.text("(Individual Claim to be filled in by the Course Chairman Internal / External Examiner)", marginLeft, currentY);
+            
+            currentY += 10;
+            doc.text("Batches- N1, N2, N3    Internal", marginLeft, currentY);
+            
+            currentY += 5;
+            doc.text("Year: First Year    Program: B.Tech.", marginLeft, currentY);
+            
+            currentY += 10;
+            doc.text(`Name of the Examiner: ${examinerName}`, marginLeft, currentY);
+            
+            currentY += 5;
+            doc.text(`Name of the College/Organization: ${collegeName}`, marginLeft, currentY);
+            
+            currentY += 5;
+            doc.text(`Mob No:${mobileNo},    PAN: ${pan},    Email ID: ${email}`, marginLeft, currentY);
+            
+            currentY += 10;
+            doc.text("Claim for Term Work (TW) Examination at Applied Sciences & Humanities along with - (Name of second Examiner) for the course Engineering Chemistry Laboratory, course code: BSH21BS06", marginLeft, currentY);
+            
+            currentY += 10;
+            doc.text("Date of Exam: 29/12/2025 to 02/01/2026    Acad. Year: 2025-26    Semester: I", marginLeft, currentY);
+            
+            currentY += 5;
+            doc.text("at the Pimpri Chinchwad College of Engineering, Pune.", marginLeft, currentY);
+            
+            // Table
+            currentY += 15;
+            const tableHeaders = [
+                {text: "Sr. No.", x: marginLeft},
+                {text: "Examination Type", x: marginLeft + 25},
+                {text: "No. of students", x: marginLeft + 85},
+                {text: "Rate per student in Rs.", x: marginLeft + 125},
+                {text: "Amount in Rs.", x: marginLeft + 165}
+            ];
+            
+            // Draw table headers
+            doc.setFont("helvetica", "bold");
+            tableHeaders.forEach(header => {
+                doc.text(header.text, header.x, currentY);
+            });
+            
+            // Draw horizontal line
+            currentY += 3;
+            doc.line(marginLeft, currentY, marginLeft + 190, currentY);
+            
+            // Table rows
+            const tableRows = [
+                ["1", "Practical", "-", "-", "-"],
+                ["2", "Oral", "-", "-", "-"],
+                ["3", "Term Work", "69", "18", "1242"],
+                ["4", "Project/ Seminar/ Dissertation/ MOOCs", "-", "-", "-"],
+                ["5", "Chairman Allowance", "NA", "---", "-"],
+                ["6", "Local Conveyance Allowance for No. of Days Dates: ,", "NA", "---", "-"]
+            ];
+            
+            doc.setFont("helvetica", "normal");
+            tableRows.forEach(row => {
+                currentY += 7;
+                doc.text(row[0], marginLeft, currentY);
+                doc.text(row[1], marginLeft + 25, currentY);
+                doc.text(row[2], marginLeft + 85, currentY);
+                doc.text(row[3], marginLeft + 125, currentY);
+                doc.text(row[4], marginLeft + 165, currentY);
+            });
+            
+            // Total line
+            currentY += 12;
+            doc.text("Total Amount :", marginLeft + 125, currentY);
+            doc.text("1242", marginLeft + 165, currentY);
+            
+            // Signatures section
+            currentY += 15;
+            doc.text("Signature- Exam Section", marginLeft, currentY);
+            doc.text("Dr. Falguni Bhavsar", marginLeft + 60, currentY);
+            doc.text(examinerName, marginLeft + 130, currentY);
+            
+            currentY += 5;
+            doc.text("Signature- Course Chairman", marginLeft + 60, currentY);
+            doc.text("Signature of the Examiner", marginLeft + 130, currentY);
+            
+            // Footer section
+            currentY += 15;
+            doc.setFontSize(9);
+            doc.text("To Be Received In Advance", marginLeft, currentY);
+            
+            currentY += 10;
+            doc.text("Rem. to Exam", marginLeft, currentY);
+            doc.text("......", marginLeft + 30, currentY);
+            doc.text("......", marginLeft + 60, currentY);
+            
+            currentY += 10;
+            doc.text("Revenue Stamp", marginLeft, currentY);
+            doc.text("of Re.1/- if over Rs. 5000/", marginLeft + 40, currentY);
+            
+            currentY += 5;
+            doc.text("Signature across the revenue stamp is required.", marginLeft, currentY);
+            
+            currentY += 10;
+            doc.text("Note: Please attach copy of Pan Card and bank passbook /cancelled cheque (only external examiner).", marginLeft, currentY);
+            
+            // Office use section
+            currentY += 15;
+            doc.setFontSize(10);
+            doc.setFont("helvetica", "bold");
+            doc.text("Office Use (Exam Cell)", marginLeft, currentY);
+            
+            currentY += 10;
+            doc.setFont("helvetica", "normal");
+            doc.text("Passed for Rs......P. ......", marginLeft, currentY);
+            doc.text("(In words......)", marginLeft, currentY + 5);
+            doc.text("......)", marginLeft, currentY + 10);
+            
+            currentY += 20;
+            doc.text("Date : ......", marginLeft, currentY);
+            
+            currentY += 10;
+            doc.text("Clerk Account Section", marginLeft, currentY);
+            doc.text("Registrar /In charge Exam Cell", marginLeft + 100, currentY);
+            
+            // Save the PDF
+            doc.save(`Remuneration_Claim_${examinerName.replace(/[^a-zA-Z]/g, '_')}.pdf`);
+        }
+    </script>
+</body>
+</html>
